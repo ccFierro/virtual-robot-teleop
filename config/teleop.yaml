@@ -1,0 +1,6 @@
+/virtual_robot_teleop:
+  ros__parameters:
+    linear_speed_m_s: 0.12
+    angular_speed_rad_s: 0.8
+    publish_hz: 20.0
+    key_timeout_s: 0.3
