@@ -19,6 +19,8 @@ class Teleop(Node):
         for name, value in (("linear_speed_m_s", 0.12), ("angular_speed_rad_s", 0.8),
                             ("publish_hz", 20.0), ("key_timeout_s", 0.3)):
             self.declare_parameter(name, value)
+        if not 1 <= self.param("publish_hz") <= 50 or not 0 < self.param("key_timeout_s") <= 10:
+            raise ValueError("publish_hz o key_timeout_s fuera de límites")
         self.publisher = self.create_publisher(Twist, "/cmd_vel", 10)
         self.command = (0.0, 0.0)
         self.last_key = 0.0
